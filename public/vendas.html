@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas - Motopeças SC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/vendas" class="sidebar-item active">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>🛒 Vendas</h1>
+                <p class="subtitle">Registrar vendas e transações</p>
+                <div class="header-user">
+                    <span id="userNameHeader"></span>
+                    <button onclick="logout()" class="btn-logout-small">🚪 Sair</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="section">
+                    <h2>� Registrar Venda</h2>
+                    <form id="formVenda" class="form">
+                        <div class="form-row" id="clienteRow">
+                            <select id="clienteSelect" required>
+                                <option value="">-- Selecione o cliente cadastrado --</option>
+                            </select>
+                            <a href="/clientes" class="btn btn-secondary" style="text-decoration: none; text-align: center;">➕ Adicionar Cliente</a>
+                        </div>
+                        <div id="clienteResumo" class="cliente-resumo" style="display: none;">
+                            <span>Cliente selecionado: <strong id="clienteResumoNome">-</strong></span>
+                            <button type="button" id="btnTrocarCliente" class="btn btn-secondary">🔄 Trocar cliente</button>
+                        </div>
+                        <div class="form-row">
+                            <select id="tipoCliente" required>
+                                <option value="balcao">💳 Cliente Balcão</option>
+                                <option value="atacado">📦 Cliente Atacado</option>
+                            </select>
+                            <input type="text" id="buscaPeca" placeholder="Buscar peça por nome...">
+                            <select id="vendaPecaId" required>
+                                <option value="">Selecione a peça</option>
+                            </select>
+                            <input type="number" id="vendaQtd" placeholder="Quantidade" min="1" required>
+                        </div>
+                        <div class="form-row">
+                            <button type="submit" class="btn btn-primary">🛒 Adicionar ao Carrinho</button>
+                        </div>
+                    </form>
+                </div>
+
+            <div class="section">
+                <h2>🛒 Carrinho do Cliente</h2>
+                <div id="carrinhoContainer" class="carrinho">
+                    <div id="carrinhoVazio" class="text-center" style="padding: 20px; color: #999;">
+                        Nenhum item no carrinho
+                    </div>
+                    <div id="carrinhoItens"></div>
+                    <div id="carrinhoTotal" style="display: none;">
+                        <div style="margin-top: 15px; padding: 15px; border-top: 2px solid #c41e3a; background: #f5f5f5; border-radius: 4px;">
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0; font-weight: bold;">
+                                <span>Total Itens:</span>
+                                <span id="totalItens">0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0; font-weight: bold;">
+                                <span>Total Venda:</span>
+                                <span id="totalVenda">R$ 0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0; font-weight: bold; color: #27ae60;">
+                                <span>Lucro Total:</span>
+                                <span id="lucroTotal">R$ 0.00</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                <button id="btnLimparCarrinho" class="btn btn-secondary" style="flex: 1;">🗑️ Limpar</button>
+                                <button id="btnFinalizarVenda" class="btn btn-primary" style="flex: 1;">✅ Finalizar Venda</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 Histórico de Vendas</h2>
+                <div id="listaVendas" class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Peça</th>
+                                <th>Quantidade</th>
+                                <th>Preço Unitário</th>
+                                <th>Total Venda</th>
+                                <th>Lucro</th>
+                                <th>Cliente</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-vendas">
+                            <tr>
+                                <td colspan="6" class="text-center">Carregando vendas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/vendas.js"></script>
+</body>
+</html>

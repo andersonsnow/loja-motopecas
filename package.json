@@ -1,0 +1,33 @@
+{
+  "name": "loja-motopecas",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de loja de motopeças",
+  "main": "src/api.ts",
+  "scripts": {
+    "start": "node dist/api.js",
+    "dev": "ts-node src/api.ts",
+    "build": "tsc",
+    "test": "jest",
+    "watch": "tsc --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^4.17.25",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.1.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "chalk": "^5.6.2",
+    "cli-table3": "^0.6.5",
+    "express": "^5.2.1",
+    "mysql2": "^3.16.3"
+  }
+}

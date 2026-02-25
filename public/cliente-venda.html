@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecionar Cliente - Motopeças SC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/cliente-venda.html" class="sidebar-item active">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>🧾 Cliente da Venda</h1>
+                <p class="subtitle">Cadastre ou selecione um cliente antes de entrar no menu de vendas</p>
+                <div class="header-user">
+                    <span id="userNameHeader"></span>
+                    <button onclick="logout()" class="btn-logout-small">🚪 Sair</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="section">
+                    <h2>➕ Cadastrar Cliente</h2>
+                    <form id="formCadastroClienteVenda" class="form">
+                        <div class="form-row">
+                            <input type="text" id="clienteNome" placeholder="Nome do cliente" required>
+                            <input type="text" id="clienteOficina" placeholder="Nome da oficina" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" id="clienteTelefone" placeholder="Telefone (opcional)">
+                            <input type="email" id="clienteEmail" placeholder="Email (opcional)">
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="clienteEndereco" placeholder="Endereço (opcional)" style="flex: 2;">
+                            <button type="submit" class="btn btn-primary">Salvar Cliente</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h2>👤 Selecionar Cliente para Venda</h2>
+                    <form id="formSelecionarClienteVenda" class="form">
+                        <div class="form-row">
+                            <select id="clienteVendaSelect" required>
+                                <option value="">-- Selecione o cliente --</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">➡️ Entrar no Menu de Vendas</button>
+                        </div>
+                    </form>
+                    <p style="margin-top: 10px; color: #666;">Somente após selecionar um cliente o menu de vendas será liberado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/cliente-venda.js"></script>
+</body>
+</html>

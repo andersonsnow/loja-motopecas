@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Motopeças SC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item active">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/vendas" class="sidebar-item">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>👥 Clientes</h1>
+                <p class="subtitle">Cadastro e gestão de clientes</p>
+                <div class="header-user">
+                    <span id="userNameHeader"></span>
+                    <button onclick="logout()" class="btn-logout-small">🚪 Sair</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="section">
+                    <h2>👥 Cadastrar Novo Cliente</h2>
+                    <form id="formCadastroCliente" class="form">
+                        <div class="form-row">
+                            <input type="text" id="clienteNome" placeholder="Nome do cliente" required>
+                            <input type="text" id="clienteOficina" placeholder="Nome da oficina" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" id="clienteTelefone" placeholder="Telefone (opcional)">
+                            <input type="email" id="clienteEmail" placeholder="Email (opcional)">
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="clienteEndereco" placeholder="Endereço (opcional)" style="flex: 2;">
+                            <button type="submit" class="btn btn-primary">➕ Cadastrar Cliente</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h2>📋 Lista de Clientes</h2>
+                    <div id="listaClientes" class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Oficina</th>
+                                    <th>Telefone</th>
+                                    <th>Email</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-clientes">
+                                <tr>
+                                    <td colspan="6" class="text-center">Carregando clientes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/clientes.js"></script>
+</body>
+</html>

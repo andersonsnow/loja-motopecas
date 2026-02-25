@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - Motopeças SC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/vendas" class="sidebar-item">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item active">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>📊 Relatório</h1>
+                <p class="subtitle">Análises e lucros</p>
+                <div class="header-user">
+                    <span id="userNameHeader"></span>
+                    <button onclick="logout()" class="btn-logout-small">🚪 Sair</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total de Peças</h3>
+                        <p class="stat-value" id="totalPecas">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Vendas</h3>
+                        <p class="stat-value" id="totalVendas">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Valor em Estoque</h3>
+                        <p class="stat-value" id="valorEstoque">R$ 0,00</p>
+                    </div>
+                    <div class="stat-card stat-success">
+                        <h3>Lucro Total</h3>
+                        <p class="stat-value" id="lucroTotal">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📈 Análise de Margem</h2>
+                    <div id="analiseMargen" class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Peça</th>
+                                    <th>Custo</th>
+                                    <th>Venda</th>
+                                    <th>Margem %</th>
+                                    <th>Lucro Unit.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-margem">
+                                <tr>
+                                    <td colspan="5" class="text-center">Carregando dados...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/relatorio.js"></script>
+</body>
+</html>

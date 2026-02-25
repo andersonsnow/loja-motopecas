@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Motopeças SC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item active">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/vendas" class="sidebar-item">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>📦 Estoque</h1>
+                <p class="subtitle">Gerenciamento de peças e inventário</p>            
+                <div class="header-user">
+                    <span id="userNameHeader"></span>
+                    <button onclick="logout()" class="btn-logout-small">🚪 Sair</button>
+                </div>        
+            </header>
+
+            <div class="page-content">
+                <div class="section">
+                    <h2>📦 Cadastrar Nova Peça</h2>
+                    <form id="formPeca" class="form">
+                        <div class="form-row">
+                            <input type="text" id="pecaNome" placeholder="Nome da peça" required>
+                            <input type="number" id="pecaQtd" placeholder="Quantidade" min="1" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="pecaCusto" placeholder="Preço de custo (R$)" step="0.01" min="0" required>
+                            <input type="number" id="pecaVenda" placeholder="Preço de venda (R$)" step="0.01" min="0" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">➕ Adicionar Peça</button>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h2>🔧 Ajustar Estoque</h2>
+                    <form id="formAjuste" class="form">
+                        <div class="form-row">
+                            <select id="selectPeca" required>
+                                <option value="">-- Selecione a peça --</option>
+                            </select>
+                            <input type="number" id="ajusteValor" placeholder="Ajuste (+ ou -)" required>
+                        </div>
+                        <div class="form-row">
+                            <select id="ajusteMotivo">
+                                <option value="Ajuste manual">Ajuste manual</option>
+                                <option value="Devolução">Devolução</option>
+                                <option value="Perda/Dano">Perda/Dano</option>
+                                <option value="Inventário">Inventário</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary">🔧 Ajustar Estoque</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section">
+                    <h2>📋 Peças em Estoque</h2>
+                    <div id="listaPecas" class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Quantidade</th>
+                                    <th>Preço Custo</th>
+                                    <th>Preço Venda</th>
+                                    <th>Margem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-pecas">
+                                <tr>
+                                    <td colspan="7" class="text-center">Carregando peças...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacao" class="notificacao"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/estoque.js"></script>
+</body>
+</html>

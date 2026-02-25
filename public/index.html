@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motopeças SC - Início</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .home-header {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .home-header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+        
+        .home-header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .home-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #c41e3a;
+        }
+        
+        .home-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.2);
+            border-top-color: #8b0000;
+        }
+        
+        .home-card-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+        
+        .home-card h2 {
+            color: #c41e3a;
+            margin-bottom: 12px;
+            font-size: 1.6em;
+        }
+        
+        .home-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .home-header h1 {
+                font-size: 2em;
+            }
+            
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>🏍️ Motopeças</h1>
+            <p>São Cristóvão</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/" class="sidebar-item active">
+                <span class="sidebar-item-icon">🏠</span>
+                <span>Início</span>
+            </a>
+            <a href="/estoque" class="sidebar-item">
+                <span class="sidebar-item-icon">📦</span>
+                <span>Estoque</span>
+            </a>
+            <a href="/clientes" class="sidebar-item">
+                <span class="sidebar-item-icon">👥</span>
+                <span>Clientes</span>
+            </a>
+            <a href="/vendas" class="sidebar-item">
+                <span class="sidebar-item-icon">🛒</span>
+                <span>Vendas</span>
+            </a>
+            <a href="/relatorio" class="sidebar-item">
+                <span class="sidebar-item-icon">📊</span>
+                <span>Relatório</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="container">
+            <div class="page-content">
+                <div class="home-header">
+                    <h1>🏍️ Bem-vindo ao Sistema</h1>
+                    <p>Gerenciamento completo de motopeças e estoque</p>
+                </div>
+                
+                <div class="home-grid">
+                    <a href="/estoque" class="home-card">
+                        <div class="home-card-icon">📦</div>
+                        <h2>Estoque</h2>
+                        <p>Gerenciar peças e inventário</p>
+                    </a>
+                    <a href="/clientes" class="home-card">
+                        <div class="home-card-icon">👥</div>
+                        <h2>Clientes</h2>
+                        <p>Cadastro e gestão de clientes</p>
+                    </a>
+                    <a href="/vendas" class="home-card">
+                        <div class="home-card-icon">🛒</div>
+                        <h2>Vendas</h2>
+                        <p>Registrar vendas e transações</p>
+                    </a>
+                    <a href="/relatorio" class="home-card">
+                        <div class="home-card-icon">📊</div>
+                        <h2>Relatório</h2>
+                        <p>Análises e lucros</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
